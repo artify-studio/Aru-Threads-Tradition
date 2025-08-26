@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aru Threads Of Tradition - হাতে বানানো শৌখিন পণ্য</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f5f0;
+            color: #4a3c2d;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #d4a576 0%, #a52a2a 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo img {
+            height: 60px;
+            width: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://i.postimg.cc/kgHdJk56/FB-IMG-1755632916863.jpg') center/cover no-repeat;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .hero-title img {
+            height: 70px;
+            width: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Products Section */
+        .products {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            color: #a52a2a;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #d4a576;
+            margin: 10px auto;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-serial {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #a52a2a;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            z-index: 2;
+        }
+        
+        .product-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #4a3c2d;
+        }
+        
+        .product-price {
+            font-size: 1.4rem;
+            color: #a52a2a;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .availability {
+            color: #2e7d32;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .order-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #a52a2a;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .order-btn:hover {
+            background: #d4a576;
+        }
+        
+        /* Delivery Notice */
+        .delivery-notice {
+            background: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 40px 0;
+            text-align: center;
+            border-left: 4px solid #ffa000;
+        }
+        
+        .delivery-notice h3 {
+            color: #a52a2a;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background: #4a3c2d;
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background: #d4a576;
+            margin-top: 8px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: #d4a576;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-title {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="https://i.postimg.cc/kgHdJk56/FB-IMG-1755632916863.jpg" alt="Aru Threads Of Tradition Logo">
+                <h1>Aru Threads Of Tradition</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-title">
+                <img src="https://i.postimg.cc/kgHdJk56/FB-IMG-1755632916863.jpg" alt="Logo">
+                <h2>হাতে বানানো শৌখিন পণ্য</h2>
+            </div>
+            <p>হাতে বানানো চুড়ি, হাতে রং করা শাড়ি এবং অন্যান্য ঐতিহ্যবাহী হস্তশিল্পের এক অনন্য সংগ্রহ</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products">
+        <div class="container">
+            <h2 class="section-title">আমাদের পণ্য সমূহ</h2>
+            
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-serial">১</div>
+                    <img src="https://i.postimg.cc/sXFKKJT0/Messenger-creation-41-D0699-F-153-D-4502-B67-C-0777-F3-DFC8-D3.jpg" alt="হাতে বানানো পণ্য" class="product-img">
+                    <div class="product-info">
+                        <p class="availability">হাতে তৈরি - স্টকে আছে</p>
+                        <p class="product-price">৩৮০ টাকা</p>
+                        <button class="order-btn" onclick="orderOnWhatsApp(1, 380)">অর্ডার করুন</button>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-serial">২</div>
+                    <img src="https://i.postimg.cc/3Nfvf8KJ/Messenger-creation-6-B03896-F-4-D16-43-D4-BAB1-73-E525-CED184.jpg" alt="হাতে বানানো পণ্য" class="product-img">
+                    <div class="product-info">
+                        <p class="availability">হাতে তৈরি - স্টকে আছে</p>
+                        <p class="product-price">৪২০ টাকা</p>
+                        <button class="order-btn" onclick="orderOnWhatsApp(2, 420)">অর্ডার করুন</button>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-serial">৩</div>
+                    <img src="https://i.postimg.cc/MK4BypP9/Messenger-creation-E4-D7-AE66-8514-48-CE-B2-E8-E370-B760156-D.jpg" alt="হাতে বানানো পণ্য" class="product-img">
+                    <div class="product-info">
+                        <p class="availability">হাতে তৈরি - স্টকে আছে</p>
+                        <p class="product-price">৪০০ টাকা</p>
+                        <button class="order-btn" onclick="orderOnWhatsApp(3, 400)">অর্ডার করুন</button>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-serial">৪</div>
+                    <img src="https://i.postimg.cc/KvLTDy6F/Messenger-creation-D6703268-C5-BF-4-BBA-A5-D8-3213-EF09-F158.jpg" alt="হাতে বানানো পণ্য" class="product-img">
+                    <div class="product-info">
+                        <p class="availability">হাতে তৈরি - স্টকে আছে</p>
+                        <p class="product-price">২৮০ টাকা</p>
+                        <button class="order-btn" onclick="orderOnWhatsApp(4, 280)">অর্ডার করুন</button>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-serial">৫</div>
+                    <img src="https://i.postimg.cc/4dDdYYNc/Messenger-creation-EA9965-CF-330-C-444-F-B4-B9-0-C8-E5-AA655-BC.jpg" alt="হাতে বানানো পণ্য" class="product-img">
+                    <div class="product-info">
+                        <p class="availability">হাতে তৈরি - স্টকে আছে</p>
+                        <p class="product-price">১৮০০ টাকা</p>
+                        <button class="order-btn" onclick="orderOnWhatsApp(5, 1800)">অর্ডার করুন</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Delivery Notice -->
+            <div class="delivery-notice">
+                <h3>🚚 ডেলিভারি তথ্য</h3>
+                <p>ডেলিভারি সেবা শুধুমাত্র <strong>জয়দেবপুর, গাজীপুর</strong> এর মধ্যে সীমাবদ্ধ।</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>আমাদের সম্পর্কে</h3>
+                    <p>Aru Threads Of Tradition - হাতে বানানো শৌখিন পণ্যের একটি নির্ভরযোগ্য প্রতিষ্ঠান। আমরা ঐতিহ্যবাহী নকশা ও আধুনিকতার মেলবন্ধনে তৈরি করি সুন্দর পণ্য।</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>যোগাযোগ</h3>
+                    <p><i class="fas fa-phone"></i> +৮৮০১৩২০৮২৮১৪৫</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1G8JbLsv38/" target="_blank"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>গুরুত্বপূর্ণ তথ্য</h3>
+                    <p>ডেলিভারি: শুধুমাত্র জয়দেবপুর, গাজীপুর</p>
+                    <p>ক্যাশ অন ডেলিভারি উপলব্ধ</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Artify Studio.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function orderOnWhatsApp(serial, price) {
+            const phoneNumber = "+8801320828145";
+            const message = `আমি পণ্য সিরিয়াল নম্বর ${serial} (${price} টাকা) অর্ডার করতে চাই। অনুগ্রহ করে আমাকে বিস্তারিত জানাবেন।`;
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+        }
+    </script>
+</body>
+</html>
